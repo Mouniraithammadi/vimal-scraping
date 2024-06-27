@@ -1,4 +1,18 @@
-url: https://app.headbox.com
-login_url: https://app.headbox.com/login
-mail: agency@sixescricket.com
-password:
+url:
+  website: https://app.headbox.com
+  login: https://app.headbox.com/login
+  leadfeed: https://host.headbox.com/leadfeed?scroll=0
+login:
+  mail: agency@sixescricket.com
+  password: SixesCricket2024
+xpath:
+  mail: //*[@id="email"]
+  password: //*[@id="password"]
+  sign-in: /html/body/app-root/section/main/div/div/form/div[3]/div/div/span/button
+  hello: /html/body/app-root/div/div/div/div/h2
+  send-anyway: //*[@id="root"]/section/section/main/div/div[3]/div[2]/div/div/section/p/button
+  last-index: //*[@id="root"]/section/section/main/div/span/ul/li[8]/a
+
+
+
+
