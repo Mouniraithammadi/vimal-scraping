@@ -1,0 +1,23 @@
+url:
+  website: https://app.headbox.com
+  login: https://app.headbox.com/login
+  leadfeed: https://host.headbox.com/leadfeed?scroll=0
+
+xpath:
+  mail: //*[@id="email"]
+  password: //*[@id="password"]
+  sign-in: /html/body/app-root/section/main/div/div/form/div[3]/div/div/span/button
+  hello: /html/body/app-root/div/div/div/div/h2
+  send-anyway: //*[@id="root"]/section/section/main/div/div[3]/div[2]/div/div/section/p/button
+  last-index: //*[@id="root"]/section/section/main/div/span/ul/li[8]/a
+  send-anyway: //*[@id="root"]/section/section/main/div/div[3]/div[2]/div/div/section/p/button
+  location-box: //*[@id="root"]/section/section/main/div/div[3]/div[2]/div/div/form/div[1]/div/div/span/span/span
+  location-options: /html/body/div[9]/div/div/div/ul/li[3]
+  location-place: /html/body/div[9]/div/div/div/ul[2]/li[1]
+  template-box: //*[@id="root"]/section/section/main/div/div[3]/div[2]/div/div/form/div[2]/div[2]/div/span/span/span
+  select-template: /html/body/div[10]/div/div/div/ul/li[1]
+  message-box: //*[@id="sendMessage_text"]
+  name: //*[@id="root"]/section/section/main/div/div[3]/div[2]/div/div/form/span[2]
+  availability-box: //*[@id="sendMessage_isAvailable"]/label[1]/span[1]/input
+  price-box: //*[@id="sendMessage_pricingDetails"]
+  submit: //*[@id="root"]/section/section/main/div/div[3]/div[2]/div/div/form/div[9]/div/div/span/button[1]
