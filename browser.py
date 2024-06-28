@@ -17,9 +17,11 @@ selenium_service = Service(ChromeDriverManager().install())
 
 leadfeed_url = lambda index: conf["url"]["leadfeed"] + f"&page={str(index)}"
 
+wait = lambda: time.sleep(2)
 
+def get_location_index(location , buttons : list):
+    location = [ b.text for b in buttons]
 
-wait = lambda : time.sleep(2)
 def get_loged_driver():
     dr = webdriver.Chrome(service=selenium_service, options=chrome_options)
     dr.get(conf["url"]["login"])
@@ -44,9 +46,6 @@ def get_loged_driver():
 
 
 def send_anyway(dr):
-
-
-
     try:
         dr.find_element(By.XPATH, conf["xpath"]["send-anyway"]).click()
 
@@ -54,53 +53,49 @@ def send_anyway(dr):
         pass
     return dr
 
-def write_info(driver):
 
+def write_info(driver):
     # , dont forget to insert XPATH of the option in a yaml file
     # click on  the box of options
     while True:
         try:
-            driver.find_element(By.XPATH , conf["xpath"]["location-box"]).click()
+            driver.find_element(By.XPATH, conf["xpath"]["location-box"]).click()
             wait()
             # select the prefered option and click on it
-            driver.find_element(By.XPATH , conf["xpath"]["location-options"]).click()
+            driver.find_element(By.XPATH, conf["xpath"]["location-options"]).click()
             wait()
             # select the sub option that you want and click on it  do not forget to save the xpath
             driver.find_element(By.XPATH, conf["xpath"]["location-place"]).click()
 
-            #select_template
+            # select_template
             driver.find_element(By.XPATH, conf["xpath"]["template-box"]).click()
             wait()
-            driver.find_element(By.XPATH , conf["xpath"]["select-template"]).click()
-            #message
+            driver.find_element(By.XPATH, conf["xpath"]["select-template"]).click()
+            # message
 
             textarea = driver.find_element(By.XPATH, conf["xpath"]["message-box"])
             text = textarea.text
 
-            name = driver.find_element(By.XPATH,conf["xpath"]["name"]).text.split(" ")[-1]
+            name = driver.find_element(By.XPATH, conf["xpath"]["name"]).text.split(" ")[-1]
 
             textarea.clear()
 
             textarea.send_keys(text.replace("XYZ", name))
 
-            #select_availability
+            # select_availability
             driver.find_element(By.XPATH, conf["xpath"]["availability-box"]).click()
 
             # driver.find_element(By.XPATH , '//*[@id="sendMessage_availabilityDetails"]').send_keys("Provide appropriate alternatives")
-            #price
+            # price
 
-            driver.find_element(By.XPATH , conf["xpath"]["price-box"]).send_keys("Contact us for best price.")
+            driver.find_element(By.XPATH, conf["xpath"]["price-box"]).send_keys("Contact us for best price.")
 
-
-            driver.find_element(By.XPATH , conf["xpath"]["submit"]).click()
+            driver.find_element(By.XPATH, conf["xpath"]["submit"]).click()
             break
-        except: wait()
+        except:
+            wait()
     wait()
     return driver
-
-
-
-
 
 
 driver = get_loged_driver()
@@ -128,18 +123,17 @@ for page in range(last_index - 1):
                     buttons.append(check_btn)
             except:
                 pass
-        if len(buttons) == 0 :
+        if len(buttons) == 0:
             keep_page = False
         else:
             buttons[0].click()
             time.sleep(2)
             driver = send_anyway(driver)
             wait()
-            driver  = write_info(driver)
+            driver = write_info(driver)
             time.sleep(5)
             driver.back()
-
-
-    driver.get(leadfeed_url(page+2)) # use plus 2 because we want to skip the first page that we already use it
+    time.sleep(3)
+    driver.get(leadfeed_url(page + 2))  # use plus 2 because we want to skip the first page that we already use it
 
 input()
