@@ -8,7 +8,7 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 import yaml
-
+from locations import closest_location
 conf = yaml.safe_load(open("config/conf.yaml", "r"))
 login = yaml.safe_load(open("information.yaml", "r"))
 chrome_options = webdriver.ChromeOptions()
@@ -17,12 +17,19 @@ selenium_service = Service(ChromeDriverManager().install())
 
 leadfeed_url = lambda index: conf["url"]["leadfeed"] + f"&page={str(index)}"
 
-wait = lambda: time.sleep(2)
+def wait(s=2):
+    time.sleep(s)
 
 def get_location_index(location , buttons : list):
-    location = [ b.text for b in buttons]
+    locations = [ b.text for b in buttons]
+    print(locations)
+    index =  closest_location(location=location , locations=locations)
+    if index:
+        return index
+    else: return closest_location(location=location , locations=locations)
 
 def get_loged_driver():
+
     dr = webdriver.Chrome(service=selenium_service, options=chrome_options)
     dr.get(conf["url"]["login"])
 
@@ -62,8 +69,15 @@ def write_info(driver):
             driver.find_element(By.XPATH, conf["xpath"]["location-box"]).click()
             wait()
             # select the prefered option and click on it
-            driver.find_element(By.XPATH, conf["xpath"]["location-options"]).click()
+            location_options = driver.find_element(By.XPATH , "/html/body/div[9]/div/div/div/ul").find_elements(By.CSS_SELECTOR , "li")
+            prefered_location = driver.find_element(By.XPATH , '//*[@id="root"]/section/section/main/div/div[3]/div[1]/div[2]/div[3]/div/p').text
+            index = get_location_index(location= prefered_location, buttons=location_options)
+            if index is None:
+                index = 0
+            location_options[index].click()
             wait()
+            #
+            # wait()
             # select the sub option that you want and click on it  do not forget to save the xpath
             driver.find_element(By.XPATH, conf["xpath"]["location-place"]).click()
 
@@ -85,12 +99,12 @@ def write_info(driver):
             # select_availability
             driver.find_element(By.XPATH, conf["xpath"]["availability-box"]).click()
 
-            # driver.find_element(By.XPATH , '//*[@id="sendMessage_availabilityDetails"]').send_keys("Provide appropriate alternatives")
             # price
 
             driver.find_element(By.XPATH, conf["xpath"]["price-box"]).send_keys("Contact us for best price.")
 
             driver.find_element(By.XPATH, conf["xpath"]["submit"]).click()
+            wait()
             break
         except:
             wait()
@@ -99,7 +113,8 @@ def write_info(driver):
 
 
 driver = get_loged_driver()
-driver.get(leadfeed_url("2"))
+
+driver.get(leadfeed_url("1"))
 last_index = ""
 while True:
     try:
@@ -118,22 +133,26 @@ for page in range(last_index - 1):
         for btn in cards:
             try:
                 check_btn = btn.find_element(By.CLASS_NAME, "ant-btn-group")
-                print(check_btn.text)
+
                 if check_btn.text == "I'm available":
                     buttons.append(check_btn)
+                    print(check_btn.text)
             except:
                 pass
         if len(buttons) == 0:
             keep_page = False
         else:
+
             buttons[0].click()
-            time.sleep(2)
+
+            # driver.get("https://host.headbox.com/messaging/ddbb9da8-d988-4a47-97d3-6e9ace5e468e?&from=leadfeed")
+            wait()
             driver = send_anyway(driver)
             wait()
             driver = write_info(driver)
-            time.sleep(5)
+            wait()
             driver.back()
-    time.sleep(3)
+
     driver.get(leadfeed_url(page + 2))  # use plus 2 because we want to skip the first page that we already use it
 
 input()
