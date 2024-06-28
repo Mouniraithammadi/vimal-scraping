@@ -57,6 +57,7 @@ def write_info(driver):
 
     # , dont forget to insert XPATH of the option in a yaml file
     # click on  the box of options
+    wait()
     driver.find_element(By.XPATH , '//*[@id="root"]/section/section/main/div/div[3]/div[2]/div/div/form/div[1]/div/div/span/span/span' ).click()
     wait()
     # select the prefered option and click on it
@@ -83,12 +84,13 @@ def write_info(driver):
     #select_availability
     driver.find_element(By.XPATH, '//*[@id="sendMessage_isAvailable"]/label[1]/span[1]/input').click()
     wait()
-    driver.find_element(By.XPATH , '//*[@id="sendMessage_availabilityDetails"]').send_keys("Provide appropriate alternatives")
+    # driver.find_element(By.XPATH , '//*[@id="sendMessage_availabilityDetails"]').send_keys("Provide appropriate alternatives")
     #price
     wait()
     driver.find_element(By.XPATH , '//*[@id="sendMessage_pricingDetails"]').send_keys("Contact us for best price.")
     wait()
-
+    driver.find_element(By.XPATH , '//*[@id="root"]/section/section/main/div/div[3]/div[2]/div/div/form/div[9]/div/div/span/button[1]').click()
+    time.sleep(5)
     return driver
 
 
@@ -97,7 +99,7 @@ def write_info(driver):
 
 
 driver = get_loged_driver()
-driver.get(leadfeed_url("1"))
+driver.get(leadfeed_url("2"))
 last_index = ""
 while True:
     try:
@@ -127,6 +129,7 @@ for page in range(last_index - 1):
             buttons[0].click()
             time.sleep(2)
             driver = send_anyway(driver)
+            wait()
             driver  = write_info(driver)
             time.sleep(5)
             driver.back()
