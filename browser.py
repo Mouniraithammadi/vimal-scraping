@@ -12,7 +12,8 @@ from locations import closest_location
 conf = yaml.safe_load(open("config/conf.yaml", "r"))
 login = yaml.safe_load(open("information.yaml", "r"))
 chrome_options = webdriver.ChromeOptions()
-# chrome_options.add_argument('--headless')  # Run in headless mode
+# if login["headless"].lower() == "true":
+#     chrome_options.add_argument('--headless')  # Run in headless mode
 selenium_service = Service(ChromeDriverManager().install())
 
 leadfeed_url = lambda index: conf["url"]["leadfeed"] + f"&page={str(index)}"
@@ -111,48 +112,48 @@ def write_info(driver):
     wait()
     return driver
 
+if __name__=="__main__":
+    driver = get_loged_driver()
 
-driver = get_loged_driver()
+    driver.get(leadfeed_url("1"))
+    last_index = ""
+    while True:
+        try:
+            last_index = driver.find_element(By.XPATH, conf["xpath"]["last-index"]).text
+            break
+        except:
+            pass
 
-driver.get(leadfeed_url("1"))
-last_index = ""
-while True:
-    try:
-        last_index = driver.find_element(By.XPATH, conf["xpath"]["last-index"]).text
-        break
-    except:
-        pass
+    last_index = int(last_index)
+    for page in range(last_index - 1):
+        keep_page = True
+        while keep_page:
+            cards = driver.find_elements(By.CSS_SELECTOR, ".ant-table-row.ant-table-row-level-0")
+            buttons = []
 
-last_index = int(last_index)
-for page in range(last_index - 1):
-    keep_page = True
-    while keep_page:
-        cards = driver.find_elements(By.CSS_SELECTOR, ".ant-table-row.ant-table-row-level-0")
-        buttons = []
+            for btn in cards:
+                try:
+                    check_btn = btn.find_element(By.CLASS_NAME, "ant-btn-group")
 
-        for btn in cards:
-            try:
-                check_btn = btn.find_element(By.CLASS_NAME, "ant-btn-group")
+                    if check_btn.text == "I'm available":
+                        buttons.append(check_btn)
+                        print(check_btn.text)
+                except:
+                    pass
+            if len(buttons) < 5:
+                keep_page = False
+            else:
 
-                if check_btn.text == "I'm available":
-                    buttons.append(check_btn)
-                    print(check_btn.text)
-            except:
-                pass
-        if len(buttons) == 0:
-            keep_page = False
-        else:
+                buttons[0].click()
 
-            buttons[0].click()
+                # driver.get("https://host.headbox.com/messaging/ddbb9da8-d988-4a47-97d3-6e9ace5e468e?&from=leadfeed")
+                wait()
+                driver = send_anyway(driver)
+                wait()
+                driver = write_info(driver)
+                wait()
+                driver.back()
 
-            # driver.get("https://host.headbox.com/messaging/ddbb9da8-d988-4a47-97d3-6e9ace5e468e?&from=leadfeed")
-            wait()
-            driver = send_anyway(driver)
-            wait()
-            driver = write_info(driver)
-            wait()
-            driver.back()
+        driver.get(leadfeed_url(page + 2))  # use plus 2 because we want to skip the first page that we already use it
 
-    driver.get(leadfeed_url(page + 2))  # use plus 2 because we want to skip the first page that we already use it
-
-input()
+    input()

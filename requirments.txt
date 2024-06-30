@@ -1,1 +1,4 @@
-geopy
+selenium
+webdriver_manager
+pyyaml
+openai
