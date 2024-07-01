@@ -1,25 +1,21 @@
-import requests
+
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 from webdriver_manager.chrome import ChromeDriverManager
 from selenium.webdriver.common.by import By
 import time
-from selenium.webdriver.common.keys import Keys
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-import yaml
-from locations import closest_location
-conf = yaml.safe_load(open("config/conf.yaml", "r"))
-login = yaml.safe_load(open("information.yaml", "r"))
+
+from locations import *
+
 chrome_options = webdriver.ChromeOptions()
-# if login["headless"].lower() == "true":
-#     chrome_options.add_argument('--headless')  # Run in headless mode
+headless = login["headless"] == True
+if headless:
+    chrome_options.add_argument('--headless')  # Run in headless mode
 selenium_service = Service(ChromeDriverManager().install())
 
-leadfeed_url = lambda index: conf["url"]["leadfeed"] + f"&page={str(index)}"
 
-def wait(s=2):
-    time.sleep(s)
+
+
 
 def get_location_index(location , buttons : list):
     locations = [ b.text for b in buttons]
@@ -30,8 +26,10 @@ def get_location_index(location , buttons : list):
     else: return closest_location(location=location , locations=locations)
 
 def get_loged_driver():
-
-    dr = webdriver.Chrome(service=selenium_service, options=chrome_options)
+    if headless:
+        dr = webdriver.Chrome( options=chrome_options)
+    else:
+        dr = webdriver.Chrome( service = selenium_service ,options=chrome_options)
     dr.get(conf["url"]["login"])
 
     while True:
@@ -77,8 +75,7 @@ def write_info(driver):
                 index = 0
             location_options[index].click()
             wait()
-            #
-            # wait()
+
             # select the sub option that you want and click on it  do not forget to save the xpath
             driver.find_element(By.XPATH, conf["xpath"]["location-place"]).click()
 
@@ -128,6 +125,7 @@ if __name__=="__main__":
     for page in range(last_index - 1):
         keep_page = True
         while keep_page:
+            wait()
             cards = driver.find_elements(By.CSS_SELECTOR, ".ant-table-row.ant-table-row-level-0")
             buttons = []
 
@@ -140,12 +138,16 @@ if __name__=="__main__":
                         print(check_btn.text)
                 except:
                     pass
-            if len(buttons) < 5:
+            if len(buttons) == 0:
                 keep_page = False
             else:
+                # input()
+                if len(buttons)<3:
+                    driver.execute_script("window.scrollBy(0, 10000);")
+                wait(1)
 
                 buttons[0].click()
-
+                print(driver.title)
                 # driver.get("https://host.headbox.com/messaging/ddbb9da8-d988-4a47-97d3-6e9ace5e468e?&from=leadfeed")
                 wait()
                 driver = send_anyway(driver)
