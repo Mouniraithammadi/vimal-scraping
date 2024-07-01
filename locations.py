@@ -31,7 +31,7 @@ def closest_location(location , locations) :
     return get_number(response.choices[0].message.content)
 
 
-leadfeed_url = lambda index : conf["url"]["leadfeed"] + f"&page={str(index)}"
+leadfeed_url = lambda index : conf["url"]["leadfeed"] + f"&page={str(index)}&pageSize=5"
 def wait(s=max_wait):
     time.sleep(s)
 if __name__ == "__main__" :

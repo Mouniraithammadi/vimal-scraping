@@ -111,7 +111,14 @@ def write_info(driver):
 
 if __name__=="__main__":
     driver = get_loged_driver()
+    driver.set_window_size(1500 , 1000)  # width, height
 
+
+
+
+
+    zoom_level = 0.5 # 150%
+    driver.execute_script(f"document.body.style.zoom='{zoom_level * 100}%'")
     driver.get(leadfeed_url("1"))
     last_index = ""
     while True:
@@ -131,6 +138,7 @@ if __name__=="__main__":
 
             for btn in cards:
                 try:
+                    # driver.execute_script(f"document.body.style.zoom='{zoom_level * 100}%'")
                     check_btn = btn.find_element(By.CLASS_NAME, "ant-btn-group")
 
                     if check_btn.text == "I'm available":
@@ -142,14 +150,15 @@ if __name__=="__main__":
                 keep_page = False
             else:
                 # input()
-                if len(buttons)<3:
-                    driver.execute_script("window.scrollBy(0, 10000);")
-                wait(1)
+                # if len(buttons)<3:
+                #     driver.execute_script("window.scrollBy(0, 9000);")
+                wait()
 
                 buttons[0].click()
                 print(driver.title)
                 # driver.get("https://host.headbox.com/messaging/ddbb9da8-d988-4a47-97d3-6e9ace5e468e?&from=leadfeed")
                 wait()
+
                 driver = send_anyway(driver)
                 wait()
                 driver = write_info(driver)
