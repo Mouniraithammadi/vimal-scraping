@@ -85,14 +85,14 @@ def write_info(driver):
             driver.find_element(By.XPATH, conf["xpath"]["select-template"]).click()
             # message
 
-            textarea = driver.find_element(By.XPATH, conf["xpath"]["message-box"])
-            text = textarea.text
-
-            name = driver.find_element(By.XPATH, conf["xpath"]["name"]).text.split(" ")[-1]
-
-            textarea.clear()
-
-            textarea.send_keys(text.replace("XYZ", name))
+            # textarea = driver.find_element(By.XPATH, conf["xpath"]["message-box"])
+            # text = textarea.text
+            #
+            # name = driver.find_element(By.XPATH, conf["xpath"]["name"]).text.split(" ")[-1]
+            #
+            # textarea.clear()
+            #
+            # textarea.send_keys(text.replace("XYZ", name))
 
             # select_availability
             driver.find_element(By.XPATH, conf["xpath"]["availability-box"]).click()
