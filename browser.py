@@ -110,6 +110,7 @@ def write_info(driver):
             driver.find_element(By.XPATH, conf["xpath"]["price-box"]).send_keys("Contact us for best price.")
 
             print(f"sending to {name} N:{count} , time : { time.time() -  start_time} ")
+            count =count +1
             driver.find_element(By.XPATH, conf["xpath"]["submit"]).click()
             wait()
             break
