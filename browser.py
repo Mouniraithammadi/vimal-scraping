@@ -116,7 +116,9 @@ def write_info(driver):
     return driver
 
 if __name__=="__main__":
+    print("login . . .")
     driver = get_loged_driver()
+
     driver.set_window_size(1900 , 1200)  # width, height
 
 
