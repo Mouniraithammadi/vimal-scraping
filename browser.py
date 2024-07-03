@@ -157,6 +157,7 @@ if __name__=="__main__":
 
                         if check_btn.text == "I'm available":
                             buttons.append(check_btn)
+                            break
                             # print(check_btn.text)
                     except:
                         pass
@@ -166,8 +167,8 @@ if __name__=="__main__":
                     # input()
                     # if len(buttons)<3:
                     #     driver.execute_script("window.scrollBy(0, 9000);")
-                    wait()
-                    start = time.time()
+                    # wait()
+                    # start = time.time()
                     while True:
                         try:
                             driver.execute_script("arguments[0].focus();" , buttons[0])
@@ -179,16 +180,17 @@ if __name__=="__main__":
                             pass
                     # print(driver.title)
                     # driver.get("https://host.headbox.com/messaging/ddbb9da8-d988-4a47-97d3-6e9ace5e468e?&from=leadfeed")
-                    wait()
+                    wait(1)
 
                     driver = send_anyway(driver)
-                    wait()
+                    wait(1)
                     driver = write_info(driver)
                     # wait()
                     driver.back()
 
             except : pass
         driver.get(leadfeed_url(page + 2))
+        print(f"go to page number {page + 2}")
         wait(1)# use plus 2 because we want to skip the first page that we already use it
 
     print("end of service")

@@ -1,5 +1,5 @@
 mail: agency@sixescricket.com
 password: SixesCricket2024
-headless: true
+headless: false
 openai-api-key: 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
 max-wait: 2
