@@ -69,6 +69,7 @@ def write_info(driver):
     # click on  the box of options
     while True:
         try:
+            global start_time , count
             if start_time == 0:
                 start_time = time.time()
             driver.find_element(By.XPATH, conf["xpath"]["location-box"]).click()
@@ -107,7 +108,7 @@ def write_info(driver):
             # price
 
             driver.find_element(By.XPATH, conf["xpath"]["price-box"]).send_keys("Contact us for best price.")
-            global start_time , count
+
             print(f"sending to {name} N:{count} , time : { time.time() -  start_time} ")
             driver.find_element(By.XPATH, conf["xpath"]["submit"]).click()
             wait()
