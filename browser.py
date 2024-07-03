@@ -69,6 +69,8 @@ def write_info(driver):
     # click on  the box of options
     while True:
         try:
+            if start_time == 0:
+                start_time = time.time()
             driver.find_element(By.XPATH, conf["xpath"]["location-box"]).click()
             wait()
             # select the prefered option and click on it
@@ -127,7 +129,7 @@ if __name__=="__main__":
 
     zoom_level = 1 # 150%
     driver.get(leadfeed_url("1"))
-    start_time = time.time()
+
     driver.execute_script(f"document.body.style.zoom='{zoom_level * 100}%'")
 
     last_index = ""
