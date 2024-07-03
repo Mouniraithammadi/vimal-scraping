@@ -127,71 +127,72 @@ if __name__=="__main__":
 
 
 
-
-
-    zoom_level = 1 # 150%
-    driver.get(leadfeed_url("1"))
-
-    driver.execute_script(f"document.body.style.zoom='{zoom_level * 100}%'")
-
-    last_index = ""
     while True:
         try:
-            last_index = driver.find_element(By.XPATH, conf["xpath"]["last-index"]).text
-            break
-        except:
-            pass
 
-    last_index = int(last_index)
-    for page in range(last_index - 1):
-        keep_page = True
-        while keep_page:
-            wait()
-            try:
-                cards = driver.find_elements(By.CSS_SELECTOR, ".ant-table-row.ant-table-row-level-0")
-                buttons = []
+            zoom_level = 1 # 150%
+            driver.get(leadfeed_url("1"))
 
-                for btn in cards:
+            driver.execute_script(f"document.body.style.zoom='{zoom_level * 100}%'")
+
+            last_index = ""
+            while True:
+                try:
+                    last_index = driver.find_element(By.XPATH, conf["xpath"]["last-index"]).text
+                    break
+                except:
+                    pass
+
+            last_index = int(last_index)
+            for page in range(last_index - 1):
+                keep_page = True
+                while keep_page:
+                    wait()
                     try:
-                        # driver.execute_script(f"document.body.style.zoom='{zoom_level * 100}%'")
-                        check_btn = btn.find_element(By.CLASS_NAME, "ant-btn-group")
+                        cards = driver.find_elements(By.CSS_SELECTOR, ".ant-table-row.ant-table-row-level-0")
+                        buttons = []
 
-                        if check_btn.text == "I'm available":
-                            buttons.append(check_btn)
-                            break
-                            # print(check_btn.text)
-                    except:
-                        pass
-                if len(buttons) == 0:
-                    keep_page = False
-                else:
-                    # input()
-                    # if len(buttons)<3:
-                    #     driver.execute_script("window.scrollBy(0, 9000);")
-                    # wait()
-                    # start = time.time()
-                    while True:
-                        try:
-                            driver.execute_script("arguments[0].focus();" , buttons[0])
-                            buttons[0].click()
-                            break
+                        for btn in cards:
+                            try:
+                                # driver.execute_script(f"document.body.style.zoom='{zoom_level * 100}%'")
+                                check_btn = btn.find_element(By.CLASS_NAME, "ant-btn-group")
 
-                        except:
-                            print("button not clickable")
-                            pass
-                    # print(driver.title)
-                    # driver.get("https://host.headbox.com/messaging/ddbb9da8-d988-4a47-97d3-6e9ace5e468e?&from=leadfeed")
-                    wait(1)
+                                if check_btn.text == "I'm available":
+                                    buttons.append(check_btn)
+                                    break
+                                    # print(check_btn.text)
+                            except:
+                                pass
+                        if len(buttons) == 0:
+                            keep_page = False
+                        else:
+                            # input()
+                            # if len(buttons)<3:
+                            #     driver.execute_script("window.scrollBy(0, 9000);")
+                            # wait()
+                            # start = time.time()
+                            while True:
+                                try:
+                                    driver.execute_script("arguments[0].focus();" , buttons[0])
+                                    buttons[0].click()
+                                    break
 
-                    driver = send_anyway(driver)
-                    wait(1)
-                    driver = write_info(driver)
-                    # wait()
-                    driver.back()
+                                except:
+                                    print("button not clickable")
+                                    pass
+                            # print(driver.title)
+                            # driver.get("https://host.headbox.com/messaging/ddbb9da8-d988-4a47-97d3-6e9ace5e468e?&from=leadfeed")
+                            wait(1)
 
-            except : pass
-        driver.get(leadfeed_url(page + 2))
-        print(f"go to page number {page + 2}")
-        wait(1)# use plus 2 because we want to skip the first page that we already use it
+                            driver = send_anyway(driver)
+                            wait(1)
+                            driver = write_info(driver)
+                            # wait()
+                            driver.back()
 
+                    except : pass
+                driver.get(leadfeed_url(page + 2))
+                print(f"go to page number {page + 2}")
+                wait(1)# use plus 2 because we want to skip the first page that we already use it
+        except: print("first try")
     print("end of service")
