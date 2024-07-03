@@ -10,16 +10,20 @@ from locations import *
 chrome_options = webdriver.ChromeOptions()
 headless = login["headless"] == True
 if headless:
-    chrome_options.add_argument('--headless')  # Run in headless mode
+    chrome_options.add_argument('--headless')
+    chrome_options.add_argument("--no-sandbox")
+    chrome_options.add_argument("--disable-dev-shm-usage")
+    # Run in headless mode
 selenium_service = Service(ChromeDriverManager().install())
-
+start_time = 0
+count = 1
 
 
 
 
 def get_location_index(location , buttons : list):
     locations = [ b.text for b in buttons]
-    print(locations)
+    # print(locations)
     index =  closest_location(location=location , locations=locations)
     if index:
         return index
@@ -74,21 +78,22 @@ def write_info(driver):
             if index is None:
                 index = 0
             location_options[index].click()
-            wait()
+            wait(1)
 
             # select the sub option that you want and click on it  do not forget to save the xpath
             driver.find_element(By.XPATH, conf["xpath"]["location-place"]).click()
 
             # select_template
             driver.find_element(By.XPATH, conf["xpath"]["template-box"]).click()
-            wait()
+            # wait()
             driver.find_element(By.XPATH, conf["xpath"]["select-template"]).click()
             # message
 
             # textarea = driver.find_element(By.XPATH, conf["xpath"]["message-box"])
             # text = textarea.text
             #
-            # name = driver.find_element(By.XPATH, conf["xpath"]["name"]).text.split(" ")[-1]
+            name = driver.find_element(By.XPATH, conf["xpath"]["name"]).text.split(" ")[-1]
+
             #
             # textarea.clear()
             #
@@ -100,26 +105,29 @@ def write_info(driver):
             # price
 
             driver.find_element(By.XPATH, conf["xpath"]["price-box"]).send_keys("Contact us for best price.")
-
+            global start_time , count
+            print(f"sending to {name} N:{count} , time : { time.time() -  start_time} ")
             driver.find_element(By.XPATH, conf["xpath"]["submit"]).click()
             wait()
             break
         except:
             wait()
-    wait()
+    # wait()
     return driver
 
 if __name__=="__main__":
     driver = get_loged_driver()
-    driver.set_window_size(1500 , 1000)  # width, height
+    driver.set_window_size(1900 , 1200)  # width, height
 
 
 
 
 
-    zoom_level = 0.5 # 150%
-    driver.execute_script(f"document.body.style.zoom='{zoom_level * 100}%'")
+    zoom_level = 1 # 150%
     driver.get(leadfeed_url("1"))
+    start_time = time.time()
+    driver.execute_script(f"document.body.style.zoom='{zoom_level * 100}%'")
+
     last_index = ""
     while True:
         try:
@@ -144,7 +152,7 @@ if __name__=="__main__":
 
                         if check_btn.text == "I'm available":
                             buttons.append(check_btn)
-                            print(check_btn.text)
+                            # print(check_btn.text)
                     except:
                         pass
                 if len(buttons) == 0:
@@ -154,21 +162,28 @@ if __name__=="__main__":
                     # if len(buttons)<3:
                     #     driver.execute_script("window.scrollBy(0, 9000);")
                     wait()
+                    start = time.time()
                     while True:
                         try:
+                            driver.execute_script("arguments[0].focus();" , buttons[0])
                             buttons[0].click()
                             break
-                        except: pass
-                    print(driver.title)
+
+                        except:
+                            print("button not clickable")
+                            pass
+                    # print(driver.title)
                     # driver.get("https://host.headbox.com/messaging/ddbb9da8-d988-4a47-97d3-6e9ace5e468e?&from=leadfeed")
                     wait()
 
                     driver = send_anyway(driver)
                     wait()
                     driver = write_info(driver)
-                    wait()
+                    # wait()
                     driver.back()
-            except : pass
-        driver.get(leadfeed_url(page + 2))  # use plus 2 because we want to skip the first page that we already use it
 
-    input()
+            except : pass
+        driver.get(leadfeed_url(page + 2))
+        wait(1)# use plus 2 because we want to skip the first page that we already use it
+
+    print("end of service")
