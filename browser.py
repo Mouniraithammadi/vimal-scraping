@@ -4,7 +4,7 @@ from webdriver_manager.chrome import ChromeDriverManager
 from selenium.webdriver.common.by import By
 import time
 
-from locations import *
+from locations import login , closest_location , conf , leadfeed_url , login , wait
 
 chrome_options = webdriver.ChromeOptions()
 headless = login["headless"] == True
@@ -119,12 +119,14 @@ def write_info(driver) :
             wait()
     # wait()
     return driver
-
+def log(args):
+    print(args)
 
 if __name__ == "__main__" :
     print("login . . .")
     
     try:
+        log("start the browser ")
         driver = get_loged_driver()
 
         driver.set_window_size(1900 , 1200)  # width, height
@@ -137,7 +139,7 @@ if __name__ == "__main__" :
         driver.get(leadfeed_url("1"))
 
         driver.execute_script(f"document.body.style.zoom='{zoom_level * 100}%'")
-
+        log("indexing")
         last_index = ""
         while True:
             try:
